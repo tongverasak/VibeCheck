@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VibeCheck - Quiz Host Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#f9f9ff",
+              "secondary-fixed": "#95fa76",
+              "secondary-container": "#92f773",
+              "primary-fixed": "#d7e2ff",
+              "surface": "#f9f9ff",
+              "on-surface": "#191c22",
+              "outline-variant": "#c2c6d5",
+              "primary-fixed-dim": "#abc7ff",
+              "secondary-fixed-dim": "#7add5d",
+              "on-secondary-fixed": "#032100",
+              "on-secondary-container": "#187200",
+              "on-secondary": "#ffffff",
+              "surface-tint": "#005cbc",
+              "error": "#ba1a1a",
+              "tertiary-fixed-dim": "#ffb68f",
+              "secondary": "#166e00",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#1368ce",
+              "tertiary": "#8a3b00",
+              "surface-container": "#ecedf6",
+              "on-tertiary-fixed": "#331100",
+              "on-tertiary-fixed-variant": "#773200",
+              "on-primary-fixed": "#001b3f",
+              "inverse-primary": "#abc7ff",
+              "tertiary-fixed": "#ffdbca",
+              "surface-dim": "#d8d9e2",
+              "outline": "#727784",
+              "on-primary-fixed-variant": "#004590",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary": "#0050a5",
+              "on-error": "#ffffff",
+              "on-secondary-fixed-variant": "#0f5300",
+              "error-container": "#ffdad6",
+              "on-surface-variant": "#424753",
+              "inverse-surface": "#2e3037",
+              "surface-bright": "#f9f9ff",
+              "surface-container-high": "#e6e8f1",
+              "on-tertiary-container": "#ffe7dd",
+              "tertiary-container": "#b04d00",
+              "on-background": "#191c22",
+              "surface-container-low": "#f2f3fc",
+              "surface-variant": "#e1e2eb",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-container": "#e5ecff",
+              "inverse-on-surface": "#eff0f9",
+              "surface-container-highest": "#e1e2eb",
+              "k-red": "#E21B3C",
+              "k-blue": "#1368CE",
+              "k-yellow": "#D89E00",
+              "k-green": "#26890C"
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            fontFamily: {
+              "headline": ["Rubik"],
+              "display": ["Rubik"],
+              "body": ["Rubik"],
+              "label": ["Rubik"]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col items-center justify-between p-4 md:p-8">
+<!-- Top AppBar (Host Controls) -->
+<header class="w-full max-w-6xl flex justify-between items-center mb-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl font-bold">sensors</span>
+<span class="font-headline font-black text-2xl tracking-tighter text-primary">VibeCheck</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="bg-surface-container px-4 py-2 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">group</span>
+<span class="font-label font-bold text-lg text-on-surface">42 answers received</span>
+</div>
+<button class="bg-surface-container-high text-on-surface px-4 py-2 rounded-lg font-bold hover:bg-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="bg-error-container text-on-error-container px-6 py-2 rounded-lg font-bold hover:bg-error transition-colors hover:text-on-error">
+                Exit
+            </button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="w-full max-w-6xl flex-grow flex flex-col items-center justify-center gap-12">
+<!-- Question Section -->
+<div class="w-full text-center max-w-4xl px-4">
+<h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-on-surface leading-tight mb-8">
+                What is the primary function of CSS in web development?
+            </h1>
+</div>
+<!-- Timer and Media Area -->
+<div class="relative flex items-center justify-center w-full h-64 md:h-80 my-4">
+<!-- Placeholder for optional media, but keeping it focused on timer for now -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<!-- Countdown Ring SVG -->
+<svg class="w-48 h-48 drop-shadow-lg" viewbox="0 0 120 120">
+<!-- Background Circle -->
+<circle cx="60" cy="60" fill="none" r="54" stroke="#e1e2eb" stroke-width="12"></circle>
+<!-- Progress Circle (Animated theoretically, static here) -->
+<circle cx="60" cy="60" fill="none" r="54" stroke="#D89E00" stroke-dasharray="339.3" stroke-dashoffset="169.65" stroke-linecap="round" stroke-width="12" transform="rotate(-90 60 60)"></circle>
+<!-- Timer Text -->
+<text class="text-5xl font-display font-bold fill-on-surface" text-anchor="middle" x="60" y="75">15</text>
+</svg>
+</div>
+</div>
+<!-- Answers Grid -->
+<div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mt-8">
+<!-- Option A -->
+<button class="relative overflow-hidden group bg-k-red hover:bg-red-700 text-white rounded-2xl p-6 md:p-8 flex items-center gap-6 shadow-lg transition-transform hover:scale-[1.02] min-h-[120px]">
+<div class="bg-white/20 p-4 rounded-xl shrink-0">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="font-headline font-bold text-2xl md:text-3xl text-left leading-tight z-10 relative">Styling and layout</span>
+<!-- Abstract background pattern -->
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+</button>
+<!-- Option B -->
+<button class="relative overflow-hidden group bg-k-blue hover:bg-blue-800 text-white rounded-2xl p-6 md:p-8 flex items-center gap-6 shadow-lg transition-transform hover:scale-[1.02] min-h-[120px]">
+<div class="bg-white/20 p-4 rounded-xl shrink-0">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-headline font-bold text-2xl md:text-3xl text-left leading-tight z-10 relative">Data storage</span>
+<!-- Abstract background pattern -->
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+</button>
+<!-- Option C -->
+<button class="relative overflow-hidden group bg-k-yellow hover:bg-yellow-600 text-white rounded-2xl p-6 md:p-8 flex items-center gap-6 shadow-lg transition-transform hover:scale-[1.02] min-h-[120px]">
+<div class="bg-white/20 p-4 rounded-xl shrink-0">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<span class="font-headline font-bold text-2xl md:text-3xl text-left leading-tight z-10 relative">Server-side logic</span>
+<!-- Abstract background pattern -->
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+</button>
+<!-- Option D -->
+<button class="relative overflow-hidden group bg-k-green hover:bg-green-800 text-white rounded-2xl p-6 md:p-8 flex items-center gap-6 shadow-lg transition-transform hover:scale-[1.02] min-h-[120px]">
+<div class="bg-white/20 p-4 rounded-xl shrink-0">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">crown</span>
+</div>
+<span class="font-headline font-bold text-2xl md:text-3xl text-left leading-tight z-10 relative">Hardware management</span>
+<!-- Abstract background pattern -->
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_left,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+</button>
+</div>
+</main>
+<!-- Bottom utility bar (Pin) -->
+<footer class="w-full max-w-6xl mt-8 pt-4 border-t border-surface-container-highest flex justify-between items-center text-on-surface-variant font-label text-sm">
+<div class="flex items-center gap-2">
+<span class="font-bold text-on-surface">PIN:</span>
+<span class="font-display font-bold tracking-widest text-xl text-primary">842 109</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">volume_up</span>
+<span>Audio Enabled</span>
+</div>
+</footer>
+</body></html>

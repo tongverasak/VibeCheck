@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<title>VibeCheck - Player View</title>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .symbol-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"primary-container": "#1368ce", "secondary-fixed": "#95fa76", "surface-container": "#ecedf6", "inverse-surface": "#2e3037", "on-surface-variant": "#424753", secondary: "#166e00", error: "#ba1a1a", "on-secondary": "#ffffff", "k-green": "#26890C", "on-primary-fixed": "#001b3f", outline: "#727784", "on-primary-container": "#e5ecff", "primary-fixed-dim": "#abc7ff", "on-background": "#191c22", "on-tertiary-fixed": "#331100", "on-secondary-fixed": "#032100", "primary-fixed": "#d7e2ff", "surface-container-low": "#f2f3fc", "tertiary-fixed-dim": "#ffb68f", "surface-container-high": "#e6e8f1", surface: "#f9f9ff", "tertiary-fixed": "#ffdbca", "secondary-container": "#92f773", "surface-variant": "#e1e2eb", "surface-container-highest": "#e1e2eb", "on-primary-fixed-variant": "#004590", primary: "#0050a5", "on-surface": "#191c22", "on-error": "#ffffff", "surface-bright": "#f9f9ff", "on-secondary-container": "#187200", "inverse-on-surface": "#eff0f9", "surface-dim": "#d8d9e2", "on-tertiary-container": "#ffe7dd", "on-primary": "#ffffff", "error-container": "#ffdad6", background: "#f9f9ff", "k-blue": "#1368CE", "on-secondary-fixed-variant": "#0f5300", "k-yellow": "#D89E00", "inverse-primary": "#abc7ff", "text-primary": "#FFFFFF", "tertiary-container": "#b04d00", "k-red": "#E21B3C", tertiary: "#8a3b00", "on-error-container": "#93000a", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#773200", "outline-variant": "#c2c6d5", "on-tertiary": "#ffffff", "text-muted": "#94A3B8", "surface-tint": "#005cbc", "secondary-fixed-dim": "#7add5d", card: "#16213E"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"stack-lg": "3rem", "stack-sm": "0.5rem", gutter: "1rem", "stack-md": "1.5rem", "container-padding": "2rem"}, fontFamily: {"body-lg": ["Rubik"], "label-xl": ["Rubik"], "display-lg": ["Rubik"], "headline-pin": ["Rubik"], "headline-md": ["Rubik"], "body-md": ["Rubik"], headline: ["Rubik"], display: ["Rubik"], body: ["Rubik"], label: ["Rubik"]}, fontSize: {"body-lg": ["20px", {lineHeight: "1.5", fontWeight: "500"}], "label-xl": ["24px", {lineHeight: "1.2", fontWeight: "700"}], "display-lg": ["48px", {lineHeight: "1.1", fontWeight: "700"}], "headline-pin": ["72px", {lineHeight: "1", letterSpacing: "4px", fontWeight: "900"}], "headline-md": ["32px", {lineHeight: "1.2", fontWeight: "700"}], "body-md": ["16px", {lineHeight: "1.5", fontWeight: "400"}]}}}};</script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md overflow-hidden">
+<!-- Top Navigation Anchor (Shared Component: TopAppBar) -->
+<header class="bg-surface text-primary dock full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-gutter h-16 bg-surface-container-high">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="sensors">sensors</span>
+<span class="font-headline-pin text-headline-md tracking-tighter text-primary">VibeCheck</span>
+</div>
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant transition-colors duration-200 p-2 rounded-full cursor-pointer" data-icon="volume_up">volume_up</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant transition-colors duration-200 p-2 rounded-full cursor-pointer" data-icon="settings">settings</span>
+<button class="font-label-xl text-label-xl text-primary hover:bg-surface-variant px-stack-sm py-1 rounded transition-colors duration-200 active:scale-95">Exit</button>
+</div>
+</div>
+<!-- Question Progress Bar -->
+<div class="w-full h-1.5 bg-surface-container-highest">
+<div class="h-full bg-secondary transition-all duration-500" style="width: 10%;"></div>
+</div>
+</header>
+<main class="flex-grow flex flex-col px-gutter py-stack-md relative max-w-2xl mx-auto w-full">
+<!-- Game Status Header -->
+<div class="flex justify-between items-end mb-stack-md">
+<div>
+<p class="font-label-xl text-body-md text-on-surface-variant">QUESTION</p>
+<h2 class="font-headline-md text-headline-md text-text-primary">1 of 10</h2>
+</div>
+<div class="text-right">
+<p class="font-label-xl text-body-md text-on-surface-variant">SCORE</p>
+<h2 class="font-headline-md text-headline-md text-secondary">2,450</h2>
+</div>
+</div>
+<!-- Answer Grid Area -->
+<div class="flex-grow grid grid-cols-2 grid-rows-2 gap-4 mb-stack-lg">
+<!-- Red Triangle Button -->
+<button class="relative bg-k-red rounded-2xl flex flex-col items-center justify-center p-gutter shadow-lg active:scale-95 transition-transform group">
+<div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity rounded-2xl"></div>
+<span class="material-symbols-outlined text-white text-6xl md:text-8xl mb-2 symbol-fill" data-icon="bolt">bolt</span>
+<span class="font-headline-md text-headline-md text-white">A</span>
+</button>
+<!-- Blue Diamond Button -->
+<button class="relative bg-k-blue rounded-2xl flex flex-col items-center justify-center p-gutter shadow-lg active:scale-95 transition-transform group">
+<div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity rounded-2xl"></div>
+<span class="material-symbols-outlined text-white text-6xl md:text-8xl mb-2 symbol-fill" data-icon="star">star</span>
+<span class="font-headline-md text-headline-md text-white">B</span>
+</button>
+<!-- Yellow Circle Button -->
+<button class="relative bg-k-yellow rounded-2xl flex flex-col items-center justify-center p-gutter shadow-lg active:scale-95 transition-transform group">
+<div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity rounded-2xl"></div>
+<span class="material-symbols-outlined text-white text-6xl md:text-8xl mb-2 symbol-fill" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-headline-md text-headline-md text-white">C</span>
+</button>
+<!-- Green Square Button -->
+<button class="relative bg-k-green rounded-2xl flex flex-col items-center justify-center p-gutter shadow-lg active:scale-95 transition-transform group">
+<div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity rounded-2xl"></div>
+<span class="material-symbols-outlined text-white text-6xl md:text-8xl mb-2 symbol-fill" data-icon="workspace_premium">workspace_premium</span>
+<span class="font-headline-md text-headline-md text-white">D</span>
+</button>
+</div>
+<!-- Timer / Status Indicator -->
+<div class="flex flex-col items-center justify-center mb-stack-lg">
+<div class="relative w-20 h-20 mb-stack-sm">
+<!-- SVG Countdown Ring Placeholder Logic -->
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-highest" cx="40" cy="40" fill="transparent" r="36" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary" cx="40" cy="40" fill="transparent" r="36" stroke="currentColor" stroke-dasharray="226" stroke-dashoffset="56" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-headline-md text-headline-md text-text-primary">15</span>
+</div>
+</div>
+<div class="bg-surface-container-high px-6 py-3 rounded-full border border-outline-variant">
+<p class="font-label-xl text-body-md text-secondary animate-pulse">Waiting for answers...</p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Shared Component: BottomNavBar) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-stack-sm px-4 bg-surface-container rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-6 py-2 scale-110" href="#">
+<span class="material-symbols-outlined" data-icon="sports_esports" data-weight="fill" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+<span class="font-label-xl text-body-md">Play</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 px-6 py-2 hover:bg-surface-bright transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-xl text-body-md">Leaderboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 px-6 py-2 hover:bg-surface-bright transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-xl text-body-md">Profile</span>
+</a>
+</nav>
+<!-- Spacer for bottom nav -->
+<div class="h-24"></div>
+</body></html>

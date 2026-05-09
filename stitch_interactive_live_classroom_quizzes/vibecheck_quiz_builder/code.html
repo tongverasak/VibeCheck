@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VibeCheck - Quiz Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Rubik', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-container": "#ecedf6", "on-secondary-fixed": "#032100", "tertiary-container": "#b04d00", "outline-variant": "#c2c6d5", "tertiary-fixed-dim": "#ffb68f", "surface-variant": "#e1e2eb", "on-error-container": "#93000a", "surface-tint": "#005cbc", "inverse-primary": "#abc7ff", "text-muted": "#94A3B8", "inverse-on-surface": "#eff0f9", secondary: "#166e00", "k-red": "#E21B3C", "secondary-fixed": "#95fa76", tertiary: "#8a3b00", "surface-container-low": "#f2f3fc", "on-surface-variant": "#424753", "primary-container": "#1368ce", outline: "#727784", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#773200", "k-yellow": "#D89E00", "surface-container-high": "#e6e8f1", "on-primary-container": "#e5ecff", "tertiary-fixed": "#ffdbca", "text-primary": "#FFFFFF", "secondary-fixed-dim": "#7add5d", "on-tertiary": "#ffffff", "on-error": "#ffffff", "surface-container-lowest": "#ffffff", "on-tertiary-container": "#ffe7dd", surface: "#f9f9ff", "error-container": "#ffdad6", "secondary-container": "#92f773", error: "#ba1a1a", "on-secondary-container": "#187200", background: "#f9f9ff", "on-primary-fixed": "#001b3f", "inverse-surface": "#2e3037", "surface-bright": "#f9f9ff", "primary-fixed": "#d7e2ff", "on-tertiary-fixed": "#331100", "on-surface": "#191c22", "k-green": "#26890C", "surface-dim": "#d8d9e2", "on-secondary": "#ffffff", "primary-fixed-dim": "#abc7ff", card: "#16213E", primary: "#0050a5", "on-background": "#191c22", "k-blue": "#1368CE", "on-secondary-fixed-variant": "#0f5300", "on-primary-fixed-variant": "#004590", "surface-container-highest": "#e1e2eb"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"stack-lg": "3rem", "container-padding": "2rem", "stack-sm": "0.5rem", gutter: "1rem", "stack-md": "1.5rem"}, fontFamily: {"body-md": ["Rubik"], "headline-pin": ["Rubik"], "headline-md": ["Rubik"], "body-lg": ["Rubik"], "display-lg": ["Rubik"], "label-xl": ["Rubik"], headline: ["Rubik"], display: ["Rubik"], body: ["Rubik"], label: ["Rubik"]}, fontSize: {"body-md": ["16px", {lineHeight: "1.5", fontWeight: "400"}], "headline-pin": ["72px", {lineHeight: "1", letterSpacing: "4px", fontWeight: "900"}], "headline-md": ["32px", {lineHeight: "1.2", fontWeight: "700"}], "body-lg": ["20px", {lineHeight: "1.5", fontWeight: "500"}], "display-lg": ["48px", {lineHeight: "1.1", fontWeight: "700"}], "label-xl": ["24px", {lineHeight: "1.2", fontWeight: "700"}]}}}};</script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-primary docked full-width top-0 flex justify-between items-center w-full px-gutter h-16 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-headline-md">sensors</span>
+<span class="font-headline-pin text-headline-md tracking-tighter text-primary dark:text-primary">VibeCheck</span>
+</div>
+<div class="hidden md:flex gap-8">
+<button class="text-primary font-bold border-b-2 border-primary pb-1 transition-colors duration-200">Editor</button>
+<button class="text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 px-2 rounded">Library</button>
+<button class="text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 px-2 rounded">Reports</button>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-variant p-2 rounded-full transition-colors">settings</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-variant p-2 rounded-full transition-colors">volume_up</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-xl font-label-xl text-body-md active:scale-95 transition-transform">
+                    Save Quiz
+                </button>
+<button class="text-on-surface font-label-xl text-body-md px-4 py-2 hover:bg-surface-variant rounded-xl active:scale-95 transition-transform">
+                    Exit
+                </button>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar: Question List -->
+<aside class="w-72 bg-surface-container-low flex flex-col border-r border-outline-variant/20">
+<div class="p-4 flex flex-col gap-4 overflow-y-auto">
+<h3 class="font-label-xl text-body-md text-on-surface-variant uppercase tracking-wider px-2">Questions</h3>
+<!-- Question Cards Previews -->
+<div class="space-y-3">
+<div class="p-4 rounded-xl bg-secondary-container text-on-secondary-container border-2 border-secondary shadow-lg active:scale-95 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold opacity-80 uppercase">1. Quiz</span>
+<span class="material-symbols-outlined text-sm">more_vert</span>
+</div>
+<p class="text-sm font-medium line-clamp-2">What is the capital of France and why is it famous for art?</p>
+<div class="mt-4 h-12 w-full bg-surface-container-highest/30 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined opacity-50">image</span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-high text-on-surface-variant border-2 border-transparent hover:border-outline-variant active:scale-95 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold opacity-80 uppercase">2. Quiz</span>
+<span class="material-symbols-outlined text-sm">more_vert</span>
+</div>
+<p class="text-sm font-medium line-clamp-2">How many planets are in our solar system?</p>
+<div class="mt-4 h-12 w-full bg-surface-container-highest/30 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined opacity-50">image</span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-high text-on-surface-variant border-2 border-transparent hover:border-outline-variant active:scale-95 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-bold opacity-80 uppercase">3. Quiz</span>
+<span class="material-symbols-outlined text-sm">more_vert</span>
+</div>
+<p class="text-sm font-medium line-clamp-2">Identify this famous landmark...</p>
+<div class="mt-4 h-12 w-full bg-surface-container-highest/30 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined opacity-50">image</span>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-4 border-2 border-dashed border-outline rounded-xl flex items-center justify-center gap-2 text-on-surface-variant hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">add_circle</span>
+<span class="font-bold">Add Question</span>
+</button>
+</div>
+</aside>
+<!-- Main Content: Editor -->
+<main class="flex-1 bg-background overflow-y-auto relative">
+<div class="max-w-5xl mx-auto p-container-padding space-y-stack-lg">
+<!-- Question Input Area -->
+<section class="space-y-stack-md">
+<div class="relative">
+<textarea class="w-full bg-card border-none rounded-2xl p-8 text-display-lg font-display-lg text-center focus:ring-4 focus:ring-primary/20 placeholder:text-on-surface-variant/30 resize-none min-h-[160px]" placeholder="Start typing your question here..."></textarea>
+</div>
+<div class="flex justify-center">
+<div class="w-full max-w-2xl h-64 bg-surface-container-highest rounded-2xl flex flex-col items-center justify-center border-2 border-dashed border-outline-variant hover:bg-surface-bright transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-display-lg text-on-surface-variant group-hover:scale-110 transition-transform">add_a_photo</span>
+<p class="font-label-xl text-on-surface-variant mt-4">Drag and drop or click to add media</p>
+</div>
+</div>
+</section>
+<!-- Answers Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Red Answer -->
+<div class="relative group">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-k-red rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white font-bold">change_history</span>
+</div>
+<input class="w-full h-20 pl-20 pr-16 bg-card border-none rounded-2xl text-body-lg focus:ring-4 focus:ring-k-red/20 placeholder:text-on-surface-variant/40" placeholder="Add answer 1" type="text"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-transparent group-hover:text-outline-variant text-xl">check_circle</span>
+</button>
+</div>
+<!-- Blue Answer -->
+<div class="relative group">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-k-blue rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white font-bold">diamond</span>
+</div>
+<input class="w-full h-20 pl-20 pr-16 bg-card border-none rounded-2xl text-body-lg focus:ring-4 focus:ring-k-blue/20 placeholder:text-on-surface-variant/40" placeholder="Add answer 2" type="text"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-secondary bg-secondary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-on-secondary-fixed text-xl font-bold" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+</div>
+<!-- Yellow Answer -->
+<div class="relative group">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-k-yellow rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white font-bold">circle</span>
+</div>
+<input class="w-full h-20 pl-20 pr-16 bg-card border-none rounded-2xl text-body-lg focus:ring-4 focus:ring-k-yellow/20 placeholder:text-on-surface-variant/40" placeholder="Add answer 3" type="text"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-transparent group-hover:text-outline-variant text-xl">check_circle</span>
+</button>
+</div>
+<!-- Green Answer -->
+<div class="relative group">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-k-green rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white font-bold">square</span>
+</div>
+<input class="w-full h-20 pl-20 pr-16 bg-card border-none rounded-2xl text-body-lg focus:ring-4 focus:ring-k-green/20 placeholder:text-on-surface-variant/40" placeholder="Add answer 4" type="text"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-transparent group-hover:text-outline-variant text-xl">check_circle</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Right Sidebar: Settings -->
+<aside class="w-80 bg-surface-container flex flex-col border-l border-outline-variant/20 p-6 space-y-8">
+<!-- Time Limit -->
+<div class="space-y-4">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined">timer</span>
+<h4 class="font-label-xl text-body-md uppercase tracking-wide">Time Limit</h4>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-3 rounded-xl bg-surface-container-highest text-on-surface font-bold hover:bg-surface-bright border-2 border-transparent transition-all">10s</button>
+<button class="py-3 rounded-xl bg-primary-container text-on-primary-container font-bold border-2 border-primary shadow-lg scale-105">20s</button>
+<button class="py-3 rounded-xl bg-surface-container-highest text-on-surface font-bold hover:bg-surface-bright border-2 border-transparent transition-all">30s</button>
+</div>
+</div>
+<!-- Points -->
+<div class="space-y-4">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined">stars</span>
+<h4 class="font-label-xl text-body-md uppercase tracking-wide">Points</h4>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full py-4 px-4 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-between font-bold border-2 border-primary shadow-lg">
+<span>Standard</span>
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+<button class="w-full py-4 px-4 rounded-xl bg-surface-container-highest text-on-surface-variant flex items-center justify-between font-medium hover:bg-surface-bright transition-all">
+<span>Double points</span>
+<span class="material-symbols-outlined opacity-0">check_circle</span>
+</button>
+<button class="w-full py-4 px-4 rounded-xl bg-surface-container-highest text-on-surface-variant flex items-center justify-between font-medium hover:bg-surface-bright transition-all">
+<span>No points</span>
+<span class="material-symbols-outlined opacity-0">check_circle</span>
+</button>
+</div>
+</div>
+<!-- Answer Options -->
+<div class="space-y-4">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined">tune</span>
+<h4 class="font-label-xl text-body-md uppercase tracking-wide">Answer Options</h4>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-highest/50 border border-outline-variant flex items-center justify-between">
+<span class="text-on-surface font-medium">Single select</span>
+<span class="material-symbols-outlined text-primary">expand_more</span>
+</div>
+</div>
+<div class="pt-8 mt-auto border-t border-outline-variant/30">
+<button class="w-full py-4 bg-error-container text-on-error-container rounded-xl flex items-center justify-center gap-2 font-bold active:scale-95 transition-all">
+<span class="material-symbols-outlined">delete</span>
+                    Delete Question
+                </button>
+</div>
+</aside>
+</div>
+<!-- BottomNavBar (Mobile only simulation check) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-stack-sm px-4 bg-surface-container dark:bg-surface-container shadow-lg rounded-t-xl">
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-6 py-2 scale-110 duration-150">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-xl text-body-md">Play</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 px-6 py-2 hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-xl text-body-md">Leaderboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 px-6 py-2 hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-xl text-body-md">Profile</span>
+</div>
+</nav>
+</body></html>
