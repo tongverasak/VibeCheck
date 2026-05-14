@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VibeCheck - Game Summary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-primary-fixed-variant": "#004590", "secondary-fixed-dim": "#7add5d", "on-secondary-fixed-variant": "#0f5300", "primary-fixed-dim": "#abc7ff", "k-green": "#26890C", "on-secondary-fixed": "#032100", "surface-dim": "#d8d9e2", "text-muted": "#94A3B8", "primary-fixed": "#d7e2ff", "on-tertiary-fixed-variant": "#773200", tertiary: "#8a3b00", "on-surface": "#191c22", "on-error": "#ffffff", "inverse-primary": "#abc7ff", error: "#ba1a1a", "tertiary-fixed": "#ffdbca", "on-tertiary-container": "#ffe7dd", "inverse-surface": "#2e3037", "surface-bright": "#f9f9ff", "tertiary-fixed-dim": "#ffb68f", "outline-variant": "#c2c6d5", "surface-tint": "#005cbc", outline: "#727784", "surface-container-high": "#e6e8f1", "surface-variant": "#e1e2eb", "k-blue": "#1368CE", "surface-container-highest": "#e1e2eb", "surface-container": "#ecedf6", card: "#16213E", surface: "#f9f9ff", "on-background": "#191c22", "surface-container-low": "#f2f3fc", "error-container": "#ffdad6", "primary-container": "#1368ce", "on-primary-container": "#e5ecff", "secondary-fixed": "#95fa76", "k-yellow": "#D89E00", "on-surface-variant": "#424753", "surface-container-lowest": "#ffffff", "on-error-container": "#93000a", "on-tertiary-fixed": "#331100", "tertiary-container": "#b04d00", "on-secondary-container": "#187200", secondary: "#166e00", "inverse-on-surface": "#eff0f9", "on-primary": "#ffffff", "on-primary-fixed": "#001b3f", "text-primary": "#FFFFFF", background: "#f9f9ff", "k-red": "#E21B3C", primary: "#0050a5", "on-tertiary": "#ffffff", "secondary-container": "#92f773", "on-secondary": "#ffffff"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"container-padding": "2rem", "stack-lg": "3rem", "stack-md": "1.5rem", "stack-sm": "0.5rem", gutter: "1rem"}, fontFamily: {"body-md": ["Rubik"], "headline-md": ["Rubik"], "body-lg": ["Rubik"], "headline-pin": ["Rubik"], "display-lg": ["Rubik"], "label-xl": ["Rubik"], headline: ["Rubik"], display: ["Rubik"], body: ["Rubik"], label: ["Rubik"]}, fontSize: {"body-md": ["16px", {lineHeight: "1.5", fontWeight: "400"}], "headline-md": ["32px", {lineHeight: "1.2", fontWeight: "700"}], "body-lg": ["20px", {lineHeight: "1.5", fontWeight: "500"}], "headline-pin": ["72px", {lineHeight: "1", letterSpacing: "4px", fontWeight: "900"}], "display-lg": ["48px", {lineHeight: "1.1", fontWeight: "700"}], "label-xl": ["24px", {lineHeight: "1.2", fontWeight: "700"}]}}}};</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #11131a;
+      font-family: 'Rubik', sans-serif;
+    }
+    .gradient-overlay {
+      background: radial-gradient(circle at top right, rgba(171, 199, 255, 0.15), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(122, 221, 93, 0.1), transparent 40%);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-on-surface overflow-x-hidden gradient-overlay">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface flex justify-between items-center w-full px-gutter h-16 docked full-width top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary" data-icon="sensors">sensors</span>
+<span class="font-headline-pin text-headline-md tracking-tighter text-primary dark:text-primary">VibeCheck</span>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant transition-colors duration-200 p-2 rounded-full" data-icon="volume_up">volume_up</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant transition-colors duration-200 p-2 rounded-full" data-icon="settings">settings</button>
+<button class="font-label-xl text-label-xl text-primary dark:text-primary active:scale-95 transition-transform px-4 py-2 rounded-lg hover:bg-surface-variant transition-colors duration-200">Exit</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-gutter max-w-7xl mx-auto">
+<!-- Game Over Celebration Header -->
+<section class="text-center mb-stack-lg">
+<div class="inline-block mb-stack-sm bg-secondary-container text-on-secondary-container px-6 py-2 rounded-full font-label-xl text-label-xl uppercase tracking-widest">
+        Game Over
+      </div>
+<h1 class="font-display-lg text-display-lg mb-stack-sm text-primary">Web Development Fundamentals 101</h1>
+<div class="flex justify-center items-center gap-stack-md text-on-surface-variant font-body-lg text-body-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>42 Participants</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span>12m 45s Total Time</span>
+</div>
+</div>
+</section>
+<!-- Summary Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg">
+<div class="bg-card border border-outline-variant rounded-2xl p-stack-md flex flex-col items-center text-center">
+<span class="font-label-xl text-label-xl text-secondary mb-2">Class Accuracy</span>
+<span class="font-display-lg text-display-lg text-white">78%</span>
+<div class="w-full bg-surface-container-highest h-2 rounded-full mt-4">
+<div class="bg-secondary h-2 rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<div class="bg-card border border-outline-variant rounded-2xl p-stack-md flex flex-col items-center text-center">
+<span class="font-label-xl text-label-xl text-primary mb-2">Top Performer</span>
+<span class="font-display-lg text-display-lg text-white">PixelWizard</span>
+<span class="text-on-surface-variant font-body-md text-body-md mt-2">12,450 points</span>
+</div>
+<div class="bg-card border border-outline-variant rounded-2xl p-stack-md flex flex-col items-center text-center">
+<span class="font-label-xl text-label-xl text-k-yellow mb-2">Hardest Question</span>
+<span class="font-display-lg text-display-lg text-white">Q7</span>
+<span class="text-on-surface-variant font-body-md text-body-md mt-2">Only 12% correct</span>
+</div>
+</div>
+<!-- Question Report Table -->
+<div class="bg-surface-container-high dark:bg-surface-container-high rounded-3xl overflow-hidden border border-outline-variant">
+<div class="p-gutter border-b border-outline-variant bg-surface-container-highest flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-white">Detailed Report</h2>
+<div class="flex gap-stack-sm">
+<button class="bg-primary text-on-primary font-label-xl text-label-xl px-6 py-3 rounded-xl flex items-center gap-2 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+            Download Report
+          </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-xl text-label-xl">
+<th class="px-6 py-4 font-bold">#</th>
+<th class="px-6 py-4 font-bold">Question Text</th>
+<th class="px-6 py-4 font-bold">Correct Answer</th>
+<th class="px-6 py-4 font-bold">Accuracy</th>
+<th class="px-6 py-4 font-bold text-right">Correct Players</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-variant transition-colors group">
+<td class="px-6 py-6 font-headline-md text-headline-md text-on-surface-variant">01</td>
+<td class="px-6 py-6 max-w-md">
+<p class="font-body-lg text-body-lg text-white mb-1">What does CSS stand for?</p>
+<div class="flex items-center gap-2">
+<span class="inline-block w-2 h-2 rounded-full bg-k-green"></span>
+<span class="text-on-surface-variant text-body-md font-body-md italic">Topic: Basics</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg font-body-md text-body-md">Cascading Style Sheets</span>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-4">
+<div class="relative w-12 h-12">
+<svg class="w-12 h-12 transform -rotate-90">
+<circle class="text-surface-container-highest" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-k-green" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="12.5" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-bold">90%</span>
+</div>
+<div class="hidden lg:block w-32 bg-surface-container-highest h-1.5 rounded-full">
+<div class="bg-k-green h-1.5 rounded-full" style="width: 90%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-6 text-right font-headline-md text-headline-md text-white">38/42</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-variant transition-colors group">
+<td class="px-6 py-6 font-headline-md text-headline-md text-on-surface-variant">02</td>
+<td class="px-6 py-6 max-w-md">
+<p class="font-body-lg text-body-lg text-white mb-1">Which tag is used for the largest heading?</p>
+<div class="flex items-center gap-2">
+<span class="inline-block w-2 h-2 rounded-full bg-k-green"></span>
+<span class="text-on-surface-variant text-body-md font-body-md italic">Topic: HTML</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg font-body-md text-body-md">&lt;h1&gt;</span>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-4">
+<div class="relative w-12 h-12">
+<svg class="w-12 h-12 transform -rotate-90">
+<circle class="text-surface-container-highest" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-k-yellow" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="31.4" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-bold">75%</span>
+</div>
+<div class="hidden lg:block w-32 bg-surface-container-highest h-1.5 rounded-full">
+<div class="bg-k-yellow h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-6 text-right font-headline-md text-headline-md text-white">31/42</td>
+</tr>
+<!-- Row 3 - Low Accuracy Example -->
+<tr class="hover:bg-surface-variant transition-colors group">
+<td class="px-6 py-6 font-headline-md text-headline-md text-on-surface-variant">03</td>
+<td class="px-6 py-6 max-w-md">
+<p class="font-body-lg text-body-lg text-white mb-1">The 'box-sizing' property defaults to...</p>
+<div class="flex items-center gap-2">
+<span class="inline-block w-2 h-2 rounded-full bg-k-red"></span>
+<span class="text-on-surface-variant text-body-md font-body-md italic">Topic: Layout</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg font-body-md text-body-md">content-box</span>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-4">
+<div class="relative w-12 h-12">
+<svg class="w-12 h-12 transform -rotate-90">
+<circle class="text-surface-container-highest" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-k-red" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125.6" stroke-dashoffset="87.9" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-bold">30%</span>
+</div>
+<div class="hidden lg:block w-32 bg-surface-container-highest h-1.5 rounded-full">
+<div class="bg-k-red h-1.5 rounded-full" style="width: 30%"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-6 text-right font-headline-md text-headline-md text-white">12/42</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Secondary Actions -->
+<div class="mt-stack-md flex justify-center gap-gutter">
+<button class="bg-surface-container-highest text-on-surface font-label-xl text-label-xl px-10 py-4 rounded-xl flex items-center gap-3 hover:bg-surface-bright transition-all active:scale-95 border border-outline-variant">
+<span class="material-symbols-outlined" data-icon="replay">replay</span>
+        Play Again
+      </button>
+<button class="bg-surface-container-highest text-on-surface font-label-xl text-label-xl px-10 py-4 rounded-xl flex items-center gap-3 hover:bg-surface-bright transition-all active:scale-95 border border-outline-variant">
+<span class="material-symbols-outlined" data-icon="meeting_room">meeting_room</span>
+        Return to Lobby
+      </button>
+</div>
+</main>
+<!-- BottomNavBar (Hidden on desktop as per top-level TopAppBar logic) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-stack-sm px-4 bg-surface-container dark:bg-surface-container shadow-lg rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 px-6 py-2 hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+<span class="font-label-xl text-body-md">Play</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 px-6 py-2 hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-xl text-body-md">Leaderboard</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-6 py-2 scale-110 duration-150">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-xl text-body-md">Profile</span>
+</div>
+</nav>
+<!-- Visual Flourishes -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+<div class="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary opacity-[0.03] blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-secondary opacity-[0.05] blur-[150px] rounded-full"></div>
+</div>
+</body></html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VibeCheck - Real-time Classroom Quizzes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"primary-container": "#1368ce", "secondary-fixed": "#95fa76", "surface-container": "#ecedf6", "inverse-surface": "#2e3037", "on-surface-variant": "#424753", secondary: "#166e00", error: "#ba1a1a", "on-secondary": "#ffffff", "k-green": "#26890C", "on-primary-fixed": "#001b3f", outline: "#727784", "on-primary-container": "#e5ecff", "primary-fixed-dim": "#abc7ff", "on-background": "#191c22", "on-tertiary-fixed": "#331100", "on-secondary-fixed": "#032100", "primary-fixed": "#d7e2ff", "surface-container-low": "#f2f3fc", "tertiary-fixed-dim": "#ffb68f", "surface-container-high": "#e6e8f1", surface: "#f9f9ff", "tertiary-fixed": "#ffdbca", "secondary-container": "#92f773", "surface-variant": "#e1e2eb", "surface-container-highest": "#e1e2eb", "on-primary-fixed-variant": "#004590", primary: "#0050a5", "on-surface": "#191c22", "on-error": "#ffffff", "surface-bright": "#f9f9ff", "on-secondary-container": "#187200", "inverse-on-surface": "#eff0f9", "surface-dim": "#d8d9e2", "on-tertiary-container": "#ffe7dd", "on-primary": "#ffffff", "error-container": "#ffdad6", background: "#f9f9ff", "k-blue": "#1368CE", "on-secondary-fixed-variant": "#0f5300", "k-yellow": "#D89E00", "inverse-primary": "#abc7ff", "text-primary": "#FFFFFF", "tertiary-container": "#b04d00", "k-red": "#E21B3C", tertiary: "#8a3b00", "on-error-container": "#93000a", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#773200", "outline-variant": "#c2c6d5", "on-tertiary": "#ffffff", "text-muted": "#94A3B8", "surface-tint": "#005cbc", "secondary-fixed-dim": "#7add5d", card: "#16213E"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"stack-lg": "3rem", "stack-sm": "0.5rem", gutter: "1rem", "stack-md": "1.5rem", "container-padding": "2rem"}, fontFamily: {"body-lg": ["Rubik"], "label-xl": ["Rubik"], "display-lg": ["Rubik"], "headline-pin": ["Rubik"], "headline-md": ["Rubik"], "body-md": ["Rubik"], headline: ["Rubik"], display: ["Rubik"], body: ["Rubik"], label: ["Rubik"]}, fontSize: {"body-lg": ["20px", {lineHeight: "1.5", fontWeight: "500"}], "label-xl": ["24px", {lineHeight: "1.2", fontWeight: "700"}], "display-lg": ["48px", {lineHeight: "1.1", fontWeight: "700"}], "headline-pin": ["72px", {lineHeight: "1", letterSpacing: "4px", fontWeight: "900"}], "headline-md": ["32px", {lineHeight: "1.2", fontWeight: "700"}], "body-md": ["16px", {lineHeight: "1.5", fontWeight: "400"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #11131a;
+            color: #e1e2eb;
+            font-family: 'Rubik', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface flex justify-between items-center w-full px-gutter h-16 docked full-width top-0 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary" data-icon="sensors">sensors</span>
+<span class="font-headline-pin text-headline-md tracking-tighter text-primary dark:text-primary">VibeCheck</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">Play</a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 px-2 rounded" href="#">Leaderboard</a>
+<a class="text-on-surface-variant font-medium hover:bg-surface-variant transition-colors duration-200 px-2 rounded" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant p-2 rounded-full transition-colors" data-icon="volume_up">volume_up</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-variant p-2 rounded-full transition-colors" data-icon="settings">settings</button>
+<button class="text-on-surface-variant font-medium px-4 py-1 hover:bg-surface-variant rounded transition-colors">Exit</button>
+</div>
+</div>
+<div class="md:hidden">
+<button class="material-symbols-outlined text-primary" data-icon="menu">menu</button>
+</div>
+</header>
+<!-- Main Hero Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-gutter relative">
+<!-- Abstract Background Elements -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none">
+<div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary-container opacity-10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-k-red opacity-10 rounded-full blur-[100px]"></div>
+</div>
+<div class="max-w-7xl w-full grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center z-10 py-stack-lg">
+<!-- Branding Section -->
+<div class="flex flex-col space-y-stack-md text-left order-2 md:order-1">
+<div class="space-y-4">
+<span class="bg-secondary-container/20 text-secondary border border-secondary/30 px-4 py-1 rounded-full text-body-md font-bold inline-block uppercase tracking-wider">
+                        Live Learning
+                    </span>
+<h1 class="font-headline-pin text-headline-md md:text-headline-pin text-text-primary leading-none">
+                        VibeCheck
+                    </h1>
+<p class="font-display-lg text-display-lg md:text-display-lg text-primary leading-tight max-w-xl">
+                        Real-time classroom quizzes.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                        Ignite competition and boost engagement with interactive challenges designed for high-energy classrooms. Simple, fast, and fun.
+                    </p>
+</div>
+<div class="flex flex-wrap gap-4 pt-4">
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-high rounded-xl">
+<span class="material-symbols-outlined text-k-green" data-icon="check_circle">check_circle</span>
+<span class="font-body-md text-on-surface">No login required for players</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-high rounded-xl">
+<span class="material-symbols-outlined text-k-yellow" data-icon="bolt">bolt</span>
+<span class="font-body-md text-on-surface">Instant results</span>
+</div>
+</div>
+</div>
+<!-- Interaction Card Section -->
+<div class="flex justify-center md:justify-end order-1 md:order-2">
+<div class="w-full max-w-md bg-card border border-outline-variant/30 rounded-2xl shadow-2xl p-container-padding flex flex-col space-y-stack-md relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-k-blue/10 rounded-full blur-2xl -mr-16 -mt-16"></div>
+<div class="space-y-2 relative">
+<h2 class="font-headline-md text-headline-md text-text-primary">Join Game</h2>
+<p class="font-body-md text-on-surface-variant">Enter the 6-digit PIN from your teacher to start playing.</p>
+</div>
+<div class="space-y-4 relative">
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-2 border-outline-variant focus:border-k-blue focus:ring-0 text-center font-headline-pin text-headline-md py-4 rounded-xl text-primary tracking-[0.5em] transition-all placeholder:text-surface-variant" maxlength="6" placeholder="000 000" type="text"/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant/30" data-icon="pin">pin</span>
+</div>
+</div>
+<button class="w-full bg-k-blue hover:bg-primary-container text-white font-label-xl text-label-xl py-5 rounded-xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-3">
+                            Enter
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="flex items-center py-2">
+<div class="flex-grow border-t border-outline-variant/30"></div>
+<span class="px-4 text-on-surface-variant font-body-md">OR</span>
+<div class="flex-grow border-t border-outline-variant/30"></div>
+</div>
+<button class="w-full bg-surface-bright hover:bg-surface-variant text-text-primary font-body-lg text-body-lg py-4 rounded-xl border border-outline-variant/30 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+                        Host a Quiz
+                    </button>
+</div>
+</div>
+</div>
+<!-- Featured Image Area (Visual Interest) -->
+<div class="w-full max-w-7xl mt-stack-lg rounded-2xl overflow-hidden aspect-[21/9] relative group">
+<img class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" data-alt="A dynamic, wide-angle shot of a diverse university classroom in a modern dark-themed environment. Students are engaged and laughing while holding mobile phones, looking at a large glowing screen at the front of the room displaying a colorful quiz game. The lighting is cinematic with deep blue and purple ambient tones and vibrant neon pops of green and red, reflecting a high-energy gamified atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbApjpcjM7f-Nlhh2wZrxyleyEdE0AjbxVPkUIFuIlGl4qGrEsWM_A1Ks4KHAh54dLCzTZHMxsaourzMpwyz1CBSwpcG1zvDeR4WamD-N5EWBEcAxsimp9vQER5OWZzq_SHnpExdhp44oNqtIJ0iSbDbZmGFLmBBgDJ5R23zrVCotSPJcf3tG0xc0Z_150nQaDU2tY7Nptd7T72Ieb9xyHfMXyyssqOle7gSj6aMVMZ0Vh9wE6zmtfnEpo2ir8ToMYhtD522t3wlCD"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-90"></div>
+<div class="absolute bottom-gutter left-gutter p-container-padding">
+<p class="font-headline-md text-headline-md text-white drop-shadow-lg">Where education meets energy.</p>
+</div>
+</div>
+</main>
+<!-- Footer / Bottom Shell -->
+<footer class="mt-stack-lg border-t border-outline-variant/10 py-stack-md px-gutter flex flex-col md:flex-row justify-between items-center gap-4 text-on-surface-variant font-body-md">
+<div class="flex items-center gap-2">
+<span class="font-bold text-primary">VibeCheck</span>
+<span>© 2024 Vibe Labs Inc.</span>
+</div>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary" data-icon="language">language</span>
+<span class="font-medium">English</span>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center py-stack-sm px-4 bg-surface-container dark:bg-surface-container shadow-lg rounded-t-xl">
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-6 py-2 active:scale-110 duration-150">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+<span class="font-label-xl text-body-md">Play</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 px-6 py-2 hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-xl text-body-md">Leaderboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 px-6 py-2 hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-xl text-body-md">Profile</span>
+</button>
+</nav>
+<!-- Spacer for mobile nav -->
+<div class="h-20 md:hidden"></div>
+</body></html>

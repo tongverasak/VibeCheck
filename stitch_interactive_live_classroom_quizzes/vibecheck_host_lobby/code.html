@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"primary-container": "#1368ce", "secondary-fixed": "#95fa76", "surface-container": "#ecedf6", "inverse-surface": "#2e3037", "on-surface-variant": "#424753", secondary: "#166e00", error: "#ba1a1a", "on-secondary": "#ffffff", "k-green": "#26890C", "on-primary-fixed": "#001b3f", outline: "#727784", "on-primary-container": "#e5ecff", "primary-fixed-dim": "#abc7ff", "on-background": "#191c22", "on-tertiary-fixed": "#331100", "on-secondary-fixed": "#032100", "primary-fixed": "#d7e2ff", "surface-container-low": "#f2f3fc", "tertiary-fixed-dim": "#ffb68f", "surface-container-high": "#e6e8f1", surface: "#f9f9ff", "tertiary-fixed": "#ffdbca", "secondary-container": "#92f773", "surface-variant": "#e1e2eb", "surface-container-highest": "#e1e2eb", "on-primary-fixed-variant": "#004590", primary: "#0050a5", "on-surface": "#191c22", "on-error": "#ffffff", "surface-bright": "#f9f9ff", "on-secondary-container": "#187200", "inverse-on-surface": "#eff0f9", "surface-dim": "#d8d9e2", "on-tertiary-container": "#ffe7dd", "on-primary": "#ffffff", "error-container": "#ffdad6", background: "#f9f9ff", "k-blue": "#1368CE", "on-secondary-fixed-variant": "#0f5300", "k-yellow": "#D89E00", "inverse-primary": "#abc7ff", "text-primary": "#FFFFFF", "tertiary-container": "#b04d00", "k-red": "#E21B3C", tertiary: "#8a3b00", "on-error-container": "#93000a", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#773200", "outline-variant": "#c2c6d5", "on-tertiary": "#ffffff", "text-muted": "#94A3B8", "surface-tint": "#005cbc", "secondary-fixed-dim": "#7add5d", card: "#16213E"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"stack-lg": "3rem", "stack-sm": "0.5rem", gutter: "1rem", "stack-md": "1.5rem", "container-padding": "2rem"}, fontFamily: {"body-lg": ["Rubik"], "label-xl": ["Rubik"], "display-lg": ["Rubik"], "headline-pin": ["Rubik"], "headline-md": ["Rubik"], "body-md": ["Rubik"], headline: ["Rubik"], display: ["Rubik"], body: ["Rubik"], label: ["Rubik"]}, fontSize: {"body-lg": ["20px", {lineHeight: "1.5", fontWeight: "500"}], "label-xl": ["24px", {lineHeight: "1.2", fontWeight: "700"}], "display-lg": ["48px", {lineHeight: "1.1", fontWeight: "700"}], "headline-pin": ["72px", {lineHeight: "1", letterSpacing: "4px", fontWeight: "900"}], "headline-md": ["32px", {lineHeight: "1.2", fontWeight: "700"}], "body-md": ["16px", {lineHeight: "1.5", fontWeight: "400"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .bg-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(171, 199, 255, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar Component -->
+<header class="bg-surface-container-high dark:bg-surface-container-high flex justify-between items-center w-full px-gutter h-16 docked full-width top-0 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary" data-icon="sensors">sensors</span>
+<span class="font-headline-pin text-headline-md tracking-tighter text-primary dark:text-primary">VibeCheck</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-variant transition-colors duration-200 p-2 rounded-lg flex items-center gap-2 text-on-surface-variant font-medium">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-xl text-label-xl">settings</span>
+</button>
+<button class="hover:bg-surface-variant transition-colors duration-200 p-2 rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-label-xl text-label-xl active:scale-95 transition-transform">
+                Exit
+            </button>
+</div>
+</header>
+<main class="flex-grow relative bg-pattern flex flex-col items-center justify-center p-gutter">
+<!-- Game PIN Section -->
+<div class="flex flex-col md:flex-row items-center gap-stack-lg mb-stack-lg animate-in fade-in slide-in-from-top duration-700">
+<div class="bg-card border-2 border-primary-container/30 p-stack-md rounded-2xl flex flex-col items-center shadow-2xl">
+<p class="text-on-surface-variant font-label-xl text-label-xl mb-stack-sm tracking-widest">JOIN AT VIBE.CHECK</p>
+<h1 class="font-headline-pin text-headline-pin text-primary select-all">829 401</h1>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-lg hover:scale-105 transition-transform cursor-pointer">
+<img alt="QR Code to Join" class="w-40 h-40" data-alt="A high-contrast black and white QR code presented on a clean white substrate with rounded corners. The image is framed against a dark, nocturnal tech-themed background with subtle blue neon geometric patterns. The lighting is focused specifically on the code to emphasize its role as the primary gateway for users to join the real-time gamified experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn3N0lBscyonTacj9fXrxqkO0Q_NiOTFGGFoIKJ6A1_s20Zf0aKvMvSvUv-S3vgA9Td3-CpAlBIyTgSPa_OkADMeRMkSoaYLQ9ME21lJ0Z1soPv_-eWYyCy1gnmzdvt8zefRLYJQi5qYxMpixJI5LJuQyTGJQg9ybC3vluynjHNNpZumrHd2qvNZgNPcv4U-93e0LVbVDgu4AMUcn_xzgSI8J950KfN3K6VYonpnM3EXpFD95LlOW-jNkw-nuCBgdvOeksw4kE3trD"/>
+</div>
+</div>
+<!-- Players Grid Section -->
+<div class="w-full max-w-6xl flex-grow overflow-y-auto px-4 py-stack-md">
+<div class="flex flex-wrap justify-center gap-4">
+<!-- Joined Player Bubble 1 -->
+<div class="bg-surface-container-highest px-8 py-3 rounded-full border border-outline-variant flex items-center gap-2 hover:bg-surface-bright transition-all active:scale-95">
+<span class="material-symbols-outlined text-secondary" data-icon="person">person</span>
+<span class="font-label-xl text-label-xl text-on-surface">QuizMaster</span>
+</div>
+<!-- Joined Player Bubble 2 -->
+<div class="bg-surface-container-highest px-8 py-3 rounded-full border border-outline-variant flex items-center gap-2 hover:bg-surface-bright transition-all active:scale-95">
+<span class="material-symbols-outlined text-tertiary" data-icon="person">person</span>
+<span class="font-label-xl text-label-xl text-on-surface">Alice</span>
+</div>
+<!-- Joined Player Bubble 3 -->
+<div class="bg-surface-container-highest px-8 py-3 rounded-full border border-outline-variant flex items-center gap-2 hover:bg-surface-bright transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+<span class="font-label-xl text-label-xl text-on-surface">Bob</span>
+</div>
+<!-- Joined Player Bubble 4 -->
+<div class="bg-surface-container-highest px-8 py-3 rounded-full border border-outline-variant flex items-center gap-2 hover:bg-surface-bright transition-all active:scale-95">
+<span class="material-symbols-outlined text-k-yellow" data-icon="person">person</span>
+<span class="font-label-xl text-label-xl text-on-surface">VibeKing</span>
+</div>
+<!-- Joined Player Bubble 5 -->
+<div class="bg-surface-container-highest px-8 py-3 rounded-full border border-outline-variant flex items-center gap-2 hover:bg-surface-bright transition-all active:scale-95">
+<span class="material-symbols-outlined text-error" data-icon="person">person</span>
+<span class="font-label-xl text-label-xl text-on-surface">Speedy</span>
+</div>
+<!-- Joined Player Bubble 6 -->
+<div class="bg-surface-container-highest px-8 py-3 rounded-full border border-outline-variant flex items-center gap-2 hover:bg-surface-bright transition-all active:scale-95">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="person">person</span>
+<span class="font-label-xl text-label-xl text-on-surface">ZoeZ</span>
+</div>
+<!-- Joined Player Bubble 7 -->
+<div class="bg-surface-container-highest px-8 py-3 rounded-full border border-outline-variant flex items-center gap-2 hover:bg-surface-bright transition-all active:scale-95">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="person">person</span>
+<span class="font-label-xl text-label-xl text-on-surface">PixelPro</span>
+</div>
+</div>
+<!-- Empty State Helper -->
+<div class="mt-stack-lg text-center opacity-50">
+<p class="font-body-lg text-body-lg">Waiting for players to join the vibe...</p>
+<div class="flex justify-center gap-2 mt-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-bounce"></div>
+<div class="w-2 h-2 rounded-full bg-primary animate-bounce [animation-delay:0.2s]"></div>
+<div class="w-2 h-2 rounded-full bg-primary animate-bounce [animation-delay:0.4s]"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="bg-k-green hover:bg-secondary-container text-white px-10 py-6 rounded-2xl shadow-2xl flex items-center gap-4 active:scale-95 transition-all group overflow-hidden relative">
+<span class="font-headline-md text-headline-md uppercase tracking-tight">Start Game</span>
+<span class="material-symbols-outlined text-3xl group-hover:translate-x-2 transition-transform" data-icon="play_arrow">play_arrow</span>
+<!-- Glow Effect -->
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+</div>
+<!-- Stats Bar -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-low px-gutter py-2 flex justify-between items-center border-t border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-xl text-label-xl">7 Players</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="font-label-xl text-label-xl">15 Questions</span>
+</div>
+</div>
+<div class="text-on-surface-variant font-label-xl text-label-xl">
+            Lobby Active: <span class="text-secondary">02:14</span>
+</div>
+</div>
+</body></html>
